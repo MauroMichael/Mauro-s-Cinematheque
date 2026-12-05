@@ -1,5 +1,6 @@
 import styles from '../styles/FilmCard.module.css';
 import Link from 'next/link';
+import { getFormatLabel } from '../utils/filmLabels';
 
 export function FilmCard({ film }) {
     return (
@@ -9,7 +10,7 @@ export function FilmCard({ film }) {
                 <div className={styles.filmDetails}>
                     <h2 className={styles.filmName}>{film.name}</h2>
                     <p>Year: {film.year}</p>
-                    <p>Format: {film.format}</p>
+                    <p>Format: {getFormatLabel(film.format)}</p>
                 </div>
             </div>
         </Link>

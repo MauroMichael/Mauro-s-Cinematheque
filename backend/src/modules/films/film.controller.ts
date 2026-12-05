@@ -9,6 +9,7 @@ import {
   ValidationPipe,
   Put,
   Logger,
+  Query,
 } from '@nestjs/common';
 import { FilmsService } from './film.service';
 import {
@@ -29,7 +30,7 @@ export class FilmsController {
   }
 
   @Get('find/all')
-  findAll(@Body() getFilmsDto: GetFilmsDto) {
+  findAll(@Query() getFilmsDto: GetFilmsDto) {
     return this.filmsService.findAll(getFilmsDto);
   }
 
