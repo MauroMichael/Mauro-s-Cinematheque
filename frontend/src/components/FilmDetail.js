@@ -1,4 +1,5 @@
 import styles from '../styles/FilmDetail.module.css';
+import { getFormatLabel } from '../utils/filmLabels';
 
 function FilmDetail({ film, onBack }) {
     return (
@@ -24,7 +25,7 @@ function FilmDetail({ film, onBack }) {
                     <h2 className={styles.metaItem}>
                         <strong>Format:</strong>{' '}
                         <span className={styles.highlight}>
-                            {film.format}
+                            {getFormatLabel(film.format) || 'No format'}
                         </span>
                     </h2>
                     <p className={styles.metaItem}>
